@@ -38,7 +38,7 @@
 ;;    #:recursive? #t))
 
 (define-public stumpwm-head-commit
-  "902d5c214d1775a33e46db50f40dc5bc3cec22ff")
+  "3c86be6784906e66b773b728f69bfbdb4ab4fb7f")
 
 (define-public stumpwm-git-major-version
   "26.11")
@@ -59,7 +59,7 @@
         (git-file-name "stumpwm" version))
        (sha256
         (base32
-         "3c86be6784906e66b773b728f69bfbdb4ab4fb7f"))))
+         "01pagpxqbwdxhvdzxvj3d027ajxk1438g4fkj5nb64mm7vs33fcp"))))
     (build-system asdf-build-system/sbcl)
     (native-inputs
      (list sbcl-fiasco

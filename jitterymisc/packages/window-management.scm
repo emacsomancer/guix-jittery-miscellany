@@ -40,11 +40,14 @@
 (define-public stumpwm-head-commit
   "902d5c214d1775a33e46db50f40dc5bc3cec22ff")
 
+(define-public stumpwm-git-major-version
+  "26.11")
+
 (define-public stumpwm-git-base
   (package
     (name "stumpwm")
     (version
-     (git-version "24.11" "1" stumpwm-head-commit))
+     (git-version "26.11" "1" stumpwm-head-commit))
     (source
      (origin
        (method git-fetch)
@@ -56,7 +59,7 @@
         (git-file-name "stumpwm" version))
        (sha256
         (base32
-         "01pagpxqbwdxhvdzxvj3d027ajxk1438g4fkj5nb64mm7vs33fcp"))))
+         "3c86be6784906e66b773b728f69bfbdb4ab4fb7f"))))
     (build-system asdf-build-system/sbcl)
     (native-inputs
      (list sbcl-fiasco

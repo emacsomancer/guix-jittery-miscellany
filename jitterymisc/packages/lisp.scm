@@ -146,7 +146,7 @@
 ;;  Lazy Evaluation à la Haskell. ")
 ;;       (license license:bsd-3))))
 
-(define-public sbcl-latest-version "2.6.10")
+(define-public sbcl-latest-version "2.6.11")
 (define-public sbcl-latest-base (string-append "sbcl@" sbcl-latest-version))
 ;; (define sbcl-latest-spec (string-append "sbcl=" sbcl-latest-base))
 
@@ -167,7 +167,7 @@
        (uri (string-append "mirror://sourceforge/sbcl/sbcl/" version "/sbcl-"
                            version "-source.tar.bz2"))
        (sha256
-        (base32 "0z5ic598wmx1knwkfzql2vi5qvw13g4z6hdpgvfhmbm918fsqgn2"))
+        (base32 "0kv3pvmhgm09hyq533yrx724kxahgnap6gqdb155x92ab3yhk00r"))
        ;; TODO: Remove this patch when upgrading to SBCL > 2.5.8.
        ;; (patches (search-patches "sbcl-fix-arm64-shared-lib.patch"))
        (modules '((guix build utils)))

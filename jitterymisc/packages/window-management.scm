@@ -59,7 +59,7 @@
         (git-file-name "stumpwm" version))
        (sha256
         (base32
-         "01pagpxqbwdxhvdzxvj3d027ajxk1438g4fkj5nb64mm7vs33fcp"))))
+         "0agnqbldxqfmbbfk385cfb7569kapr9538qdgvkr2hn0qgl7x356"))))
     (build-system asdf-build-system/sbcl)
     (native-inputs
      (list sbcl-fiasco

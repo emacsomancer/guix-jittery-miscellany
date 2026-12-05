@@ -50,6 +50,7 @@
 (define-module (jitterymisc packages lisp)
   #:use-module (gnu packages)
   #:use-module ((guix licenses) #:prefix license:)
+  #:use-module (guix build utils)
   #:use-module (guix packages)
   #:use-module (guix download)
   #:use-module (guix git-download)
@@ -357,21 +358,20 @@ compiler for subsequent SBCL builds.")
      (substitute-keyword-arguments
          (package-arguments sbcl-bootstrap)
        ((#:phases phases)
-        (modify-phases phases
-          (delete 'build)
-          ;; The contrib-library patching phase must precede the build.
-          (add-after 'fix-contrib-library-path 'build
-                     (lambda* (#:key outputs #:allow-other-keys)
-                       (setenv "CC" "gcc")
-                       (invoke "sh" "make.sh" "sbcl"
-                               (string-append "--prefix="
-                                              (assoc-ref outputs "out"))
-                               (if (or (target-ppc32?)
-                                       (target-x86-32?))
-                                   "--dynamic-space-size=2048"
-                                   "--dynamic-space-size=3072")
-                               "--with-sb-core-compression"
-                               "--with-sb-xref-for-internals")))))))
+        `(modify-phases ,phases
+                        (delete 'build)
+                        (add-after 'fix-contrib-library-path 'build
+                                   (lambda* (#:key outputs #:allow-other-keys)
+                                     (setenv "CC" "gcc")
+                                     (invoke "sh" "make.sh" "sbcl"
+                                             (string-append "--prefix="
+                                                            (assoc-ref outputs "out"))
+                                             ,(if (or (target-ppc32?)
+                                                      (target-x86-32?))
+                                                  "--dynamic-space-size=2048"
+                                                  "--dynamic-space-size=3072")
+                                             "--with-sb-core-compression"
+                                             "--with-sb-xref-for-internals")))))))
     (synopsis "Steel Bank Common Lisp")
     (description
      "Steel Bank Common Lisp 2.6.11, bootstrapped using SBCL 2.6.4.")))

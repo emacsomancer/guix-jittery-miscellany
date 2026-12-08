@@ -127,7 +127,7 @@
 (define-public xterm
   (package
     (name "xterm")
-    (version "412")
+    (version "414")
     (source
      (origin
        (method url-fetch)
@@ -137,7 +137,7 @@
              (string-append "ftp://ftp.invisible-island.net/xterm/"
                             "xterm-" version ".tgz")))
        (sha256
-        (base32 "19k5mmfmxd98pr8dcq39hyan1bqj6xcpx7r6i5nlzhfbq60cg2xl"))
+        (base32 "1d6jg933j9gywscqy4bmcnxvxdswxcf2pmqqkx6wq1syl0gv6l8w"))
        (patches
          (search-patches "xterm-370-explicit-xcursor.patch"))))
     (build-system gnu-build-system)
